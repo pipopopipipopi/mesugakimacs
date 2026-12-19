@@ -8,5 +8,5 @@
 
 現状は `flake.nix` が存在するディレクトリで以下を実行すると Emacs が立ち上がるよ。
 ```sh
-    nix run
+nix run
 ```
