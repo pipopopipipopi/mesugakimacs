@@ -14,9 +14,23 @@
         "aarch64-linux"
       ];
 
-      perSystem = { pkgs, ... }: {
-        packages.default = pkgs.emacs-pgtk;
-        formatter = pkgs.nixfmt;
-      };
+      perSystem =
+        { pkgs, ... }:
+        let
+          emacs = (pkgs.emacsPackagesFor pkgs.emacs-pgtk).emacsWithPackages (epkgs: [ epkgs.meow ]);
+        in
+        {
+          packages.default = pkgs.symlinkJoin {
+            name = "emacs";
+            paths = [ emacs ];
+            nativeBuildInputs = [ pkgs.makeWrapper ];
+            postBuild = ''
+              wrapProgram $out/bin/emacs \
+                --add-flags "--init-directory=${./configs}"
+            '';
+            meta.mainProgram = "emacs";
+          };
+          formatter = pkgs.nixfmt;
+        };
     };
 }
