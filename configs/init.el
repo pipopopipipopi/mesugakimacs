@@ -57,3 +57,7 @@
 (define-key meow-insert-state-keymap (kbd "C-[") #'meow-insert-exit)
 
 (meow-global-mode 1)
+
+;; DDSKK
+(setq skk-large-jisyo (getenv "SKK_LARGE_JISYO"))
+(global-set-key (kbd "C-x C-j") #'skk-mode)

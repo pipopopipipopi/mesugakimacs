@@ -17,7 +17,12 @@
       perSystem =
         { pkgs, ... }:
         let
-          emacs = (pkgs.emacsPackagesFor pkgs.emacs-pgtk).emacsWithPackages (epkgs: [ epkgs.meow ]);
+          emacs = (pkgs.emacsPackagesFor pkgs.emacs-pgtk).emacsWithPackages (
+            epkgs: [
+              epkgs.meow
+              epkgs.ddskk
+            ]
+          );
         in
         {
           packages.default = pkgs.symlinkJoin {
@@ -26,7 +31,8 @@
             nativeBuildInputs = [ pkgs.makeWrapper ];
             postBuild = ''
               wrapProgram $out/bin/emacs \
-                --add-flags "--init-directory=${./configs}"
+                --add-flags "--init-directory=${./configs}" \
+                --set-default SKK_LARGE_JISYO ${pkgs.skkDictionaries.l}/share/skk/SKK-JISYO.L
             '';
             meta.mainProgram = "emacs";
           };
