@@ -61,3 +61,21 @@
 ;; DDSKK
 (setq skk-large-jisyo (getenv "SKK_LARGE_JISYO"))
 (global-set-key (kbd "C-x C-j") #'skk-mode)
+
+;; DDSKK の「かな」の時に Normal へ遷移できるようにする。
+(with-eval-after-load 'skk
+  (define-key skk-j-mode-map (kbd "<escape>") #'meow-insert-exit)
+  (define-key skk-j-mode-map (kbd "C-[") #'meow-insert-exit))
+
+;; 挿入モードに入ったら DDSKK を半角で有効。
+(add-hook 'meow-insert-enter-hook
+	  (lambda ()
+	    (unless (bound-and-true-p skk-mode)
+	      (skk-mode 1))
+	    (skk-latin-mode 1)))
+
+;; 抜けたら半角へ戻す。
+(add-hook 'meow-insert-exit-hook
+	  (lambda ()
+	    (when (bound-and-true-p skk-mode)
+	      (skk-mode 0 ))))
